@@ -22,7 +22,7 @@
 
   --accent-primary: #6366f1;
   --accent-hover: #4f46e5;
-  --accent-subtle: rgba(99, 102, 241, 0.16);
+  --accent-subtle: rgba(99, 102, 241, 0.15);
 
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
@@ -2407,4 +2407,183 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   .task-card { align-items: flex-start; flex-direction: column; }
   .task-card-actions { width: 100%; justify-content: flex-end; }
   .task-list-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+}
+
+
+
+/* =========================================
+   CHATTERLY - ENHANCED AUTHENTICATION UI
+========================================= */
+
+.auth-container {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(113, 103, 245, 0.22), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.15), transparent 35%),
+    linear-gradient(135deg, #080d19, #111a2d 55%, #0b1020);
+  overflow-y: auto;
+}
+
+.auth-card {
+  max-width: 440px;
+  padding: 38px 34px;
+  gap: 24px;
+  background: rgba(19, 29, 49, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 22px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+  animation: authCardEnter 0.45s ease-out;
+}
+
+@keyframes authCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-logo-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #8178ff, #5145d8);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+  transition: transform 0.25s ease;
+}
+
+.auth-logo-badge:hover {
+  transform: rotate(-5deg) scale(1.06);
+}
+
+.auth-header h1 {
+  font-size: 27px;
+  letter-spacing: -0.7px;
+  margin-top: 5px;
+}
+
+.auth-subtitle {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9baac2;
+}
+
+.auth-tabs {
+  padding: 5px;
+  border-radius: 12px;
+  background: #0b1323;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.auth-tab {
+  padding: 11px 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.auth-tab.active {
+  background: linear-gradient(135deg, #766cf7, #5b50dc);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+.auth-form {
+  gap: 17px;
+}
+
+.auth-card .form-group {
+  gap: 8px;
+}
+
+.auth-card .form-group label {
+  font-size: 12px;
+  color: #cbd5e1;
+  letter-spacing: 0.2px;
+}
+
+.auth-card .form-group input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(8, 15, 29, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f8fafc;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.auth-card .form-group input::placeholder {
+  color: #64748b;
+}
+
+.auth-card .form-group input:hover {
+  border-color: rgba(139, 133, 255, 0.5);
+}
+
+.auth-card .form-group input:focus {
+  border-color: #8178ff;
+  background: #0c1528;
+  box-shadow: 0 0 0 3px rgba(113, 103, 245, 0.16);
+  outline: none;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #8178ff, #594edb);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+  transition: all 0.2s ease;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(99, 102, 241, 0.38);
+}
+
+.auth-submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-error-banner {
+  padding: 11px 13px;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 16px;
+  }
+
+  .auth-card {
+    padding: 28px 21px;
+    border-radius: 18px;
+    gap: 20px;
+  }
+
+  .auth-header h1 {
+    font-size: 24px;
+  }
+
+  .auth-subtitle {
+    font-size: 11px;
+  }
 }
